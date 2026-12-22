@@ -10,13 +10,19 @@ logging.basicConfig(
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
-def connect_to_mysql(host='localhost', user='root', password='junw', database='computer_rank', charset='utf8mb4'):
+def connect_to_mysql(host=None, user=None, password=None, database=None, charset='utf8mb4'):
     """
-    连接到 MySQL 数据库。
+    连接到 MySQL 数据库。连接参数支持环境变量 MYSQL_HOST/MYSQL_PORT/MYSQL_USER/MYSQL_PASSWORD/MYSQL_DATABASE。
     """
+    host = host or os.getenv('MYSQL_HOST', 'localhost')
+    user = user or os.getenv('MYSQL_USER', 'root')
+    password = os.getenv('MYSQL_PASSWORD', '') if password is None else password
+    database = database or os.getenv('MYSQL_DATABASE', 'computer_rank')
+    port = int(os.getenv('MYSQL_PORT', '3306'))
     try:
         connection = pymysql.connect(
             host=host,
+            port=port,
             user=user,
             password=password,
             database=database,
@@ -144,9 +150,9 @@ def main():
     try:
         connection = connect_to_mysql()
     except Exception as e:
-        logging.critical("无法继续程序运行，因为无法连接到数据库。")
+        logging.critical("无法继续程序运行，因为无法连接到数据库: %s", e)
         print("无法连接到数据库，检查日志以获取更多信息。")
-        return
+        raise SystemExit(1)
 
     for txt_file in txt_files:
         file_path = os.path.join(current_dir, txt_file)
