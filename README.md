@@ -74,14 +74,16 @@ graph LR
     D --> E[demo1USNews.py]
     D --> F[demo2qs.py]
     
-    B --> G[144个txt文件]
-    C --> H[183个txt文件]
+    B --> G[144个txt文件（本地数据，不入库）]
+    C --> H[183个txt文件（本地数据，不入库）]
     
     style A fill:#4fc3f7
     style B fill:#e1f5fe
     style C fill:#e1f5fe
     style D fill:#81c784
 ```
+
+> 注意：`USNewsDATA/`、`qsDATA/` 两个数据目录只保留在本地，不随仓库提交（已加入 `.gitignore`）。
 
 ## 数据转换示意
 
